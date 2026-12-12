@@ -1,0 +1,39 @@
+Количество чисел: 10000
+
+=== cProfile: режим stats ===
+         90289 function calls (90286 primitive calls) in 0.084 seconds
+
+   Ordered by: cumulative time
+   List reduced from 63 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.084    0.084 /Users/matveychemisov/Documents/statistics-cli/profiling.py:20(stats_mode)
+        1    0.000    0.000    0.070    0.070 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:26(wrapper)
+        1    0.000    0.000    0.070    0.070 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:15(wrapper)
+        1    0.000    0.000    0.070    0.070 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:39(wrapper)
+        1    0.000    0.000    0.070    0.070 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/analyzers/analyzer.py:60(calculate)
+
+
+
+=== cProfile: режим process ===
+         54310 function calls (54309 primitive calls) in 0.050 seconds
+
+   Ordered by: cumulative time
+   List reduced from 69 to 5 due to restriction <5>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.050    0.050 /Users/matveychemisov/Documents/statistics-cli/profiling.py:27(process_mode)
+        2    0.000    0.000    0.042    0.021 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:15(wrapper)
+        2    0.000    0.000    0.042    0.021 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:39(wrapper)
+        1    0.000    0.000    0.041    0.041 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/decorators/tools.py:26(wrapper)
+        1    0.000    0.000    0.041    0.041 /Users/matveychemisov/Documents/statistics-cli/src/statisticscli/analyzers/analyzer.py:60(calculate)
+
+
+
+=== Сравнение timeit ===
+Количество запусков: 100
+Stats: 2.469111 сек.
+Process: 1.395453 сек.
+Среднее stats: 0.024691 сек.
+Среднее process: 0.013955 сек.
+Режим process быстрее
