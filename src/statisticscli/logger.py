@@ -6,12 +6,13 @@ from pathlib import Path
 
 
 def setup_logger(verbose=False):
-    """Настраивает вывод логов в консоль и файл."""
+    """Настраивает вывод журнала в консоль и файл."""
 
     Path("data").mkdir(exist_ok=True)
 
     logger = logging.getLogger()
     logger.setLevel(logging.DEBUG)
+
     logger.handlers.clear()
 
     formatter = logging.Formatter(
@@ -23,7 +24,7 @@ def setup_logger(verbose=False):
     if verbose:
         console.setLevel(logging.DEBUG)
     else:
-        console.setLevel(logging.WARNING)
+        console.setLevel(logging.INFO)
 
     console.setFormatter(formatter)
 
