@@ -4,6 +4,7 @@
 import statistics
 import json
 import math
+from ..decorators import log_calls, count_calls, measure_time
 from pathlib import Path
 
 
@@ -56,6 +57,9 @@ class StatisticsAnalyzer:
 
         return cls(numbers)
 
+    @count_calls
+    @log_calls
+    @measure_time
     def calculate(self):
         """Вычисление статистических показателей."""
         return {
