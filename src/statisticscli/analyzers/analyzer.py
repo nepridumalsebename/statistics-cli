@@ -57,19 +57,25 @@ class StatisticsAnalyzer:
 
         return cls(numbers)
 
+
     @count_calls
     @log_calls
     @measure_time
     def calculate(self):
         """Вычисление статистических показателей."""
+
+        minimum = min(self._numbers)
+        maximum = max(self._numbers)
+        variance = statistics.pvariance(self._numbers)
+
         return {
             "count": len(self),
             "sum": sum(self._numbers),
             "mean": statistics.mean(self._numbers),
             "median": statistics.median(self._numbers),
-            "min": min(self._numbers),
-            "max": max(self._numbers),
-            "range": max(self._numbers) - min(self._numbers),
-            "variance": statistics.pvariance(self._numbers),
-            "std_dev": statistics.pstdev(self._numbers)
+            "min": minimum,
+            "max": maximum,
+            "range": maximum - minimum,
+            "variance": variance,
+            "std_dev": math.sqrt(variance)
         }
