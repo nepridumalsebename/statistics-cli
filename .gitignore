@@ -1,0 +1,12 @@
+.venv/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+.coverage
+htmlcov/
+.pytest_cache/
+*.prof
+*.out
+data/app.log
+data/output.*
