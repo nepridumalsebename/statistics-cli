@@ -21,6 +21,28 @@ def test_sum():
     assert analyzer.calculate()["sum"] == 60
 
 
+
+def test_infinite_numbers():
+    """Проверка бесконечного числа."""
+    with pytest.raises(ValueError):
+        StatisticsAnalyzer([10, float("inf")])
+
+
+def test_invalid_json(tmp_path):
+    """Проверка неправильной структуры JSON."""
+    file = tmp_path / "invalid.json"
+    file.write_text('{"number": 10}', encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        StatisticsAnalyzer.from_json(file)
+
+
+def test_missing_file(tmp_path):
+    """Проверка отсутствующего файла."""
+    with pytest.raises(FileNotFoundError):
+        StatisticsAnalyzer.from_txt(tmp_path / "missing.txt")
+
+
 def test_min_max():
     analyzer = StatisticsAnalyzer([10, 20, 30])
     result = analyzer.calculate()
