@@ -16,7 +16,7 @@ from src.statisticscli import (
     create_rounder
 )
 
-from src.statisticscli.logger import setup_logger
+from src.statisticscli.logger import setup_logging
 
 
 def create_parser():
@@ -83,7 +83,7 @@ def main():
     parser = create_parser()
     args = parser.parse_args()
 
-    setup_logger(args.verbose)
+    setup_logging(args.verbose)
     logger = logging.getLogger(__name__)
 
     logger.info("Запуск программы")

@@ -5,7 +5,7 @@ import logging
 from pathlib import Path
 
 
-def setup_logger(verbose=False):
+def setup_logging(verbose=False):
     """Настраивает вывод журнала в консоль и файл."""
 
     Path("data").mkdir(exist_ok=True)
