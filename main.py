@@ -1,8 +1,9 @@
 
-"""Проверка работы калькулятора и фабрик."""
+"""Проверка работы конвейера обработки."""
 
-from src.statisticscli import StatisticsAnalyzer
-from src.statisticscli.factories import (
+from src.statisticscli import (
+    StatisticsAnalyzer,
+    Pipeline,
     create_min_filter,
     create_max_filter,
     create_multiplier,
@@ -13,14 +14,18 @@ from src.statisticscli.factories import (
 if __name__ == "__main__":
     analyzer = StatisticsAnalyzer.from_txt("data/input.txt")
 
-    numbers = analyzer.numbers
+    print("Исходные данные:", analyzer.numbers)
 
-    print("Исходные данные:", numbers)
+    pipeline = Pipeline()
 
-    numbers = create_min_filter(20)(numbers)
-    numbers = create_max_filter(40)(numbers)
-    numbers = create_multiplier(2)(numbers)
-    numbers = create_rounder(2)(numbers)
+    pipeline.add_step(create_min_filter(20))
+    pipeline.add_step(create_max_filter(40))
+    pipeline.add_step(create_multiplier(2))
+    pipeline.add_step(create_rounder(2))
+
+    print(pipeline)
+
+    numbers = pipeline(analyzer.numbers)
 
     print("После обработки:", numbers)
 
